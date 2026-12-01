@@ -1,0 +1,154 @@
+/**
+ * What it does: Build the common page header.
+ *
+ * Inputs: label: Section label; title: Page heading; desc: Introductory text.
+ *
+ * Outputs: HTML string for the page header.
+ */
+const pageHead = (label, title, desc) => `<section class="pagehead"><div class="wrap"><div class="eyebrow">${label}</div><h1>${title}</h1><p>${desc}</p></div></section>`;
+/**
+ * What it does: Build the chronological story with expandable year chapters and inline photos.
+ * Inputs: None; reads storyChapters.
+ * Outputs: Timeline HTML with accessible disclosure controls.
+ */
+function timeline() {
+    let html = '<div class="timeline story-timeline">';
+    for (const [i, chapter] of storyChapters.entries()) {
+        let entries = '';
+        for (const [period, title, body] of chapter.items) {
+            entries += `<div class="story-entry ${period ? '' : 'undated-entry'}">${period ? `<div class="story-period">${esc(period)}</div>` : ''}<div><h4>${esc(title)}</h4><p>${esc(body)}</p></div></div>`;
+        }
+        html += `<article class="event"><div class="date">${esc(chapter.year)}</div><details ${i === 0 ? 'open' : ''}><summary><h3>${esc(chapter.title)}</h3></summary><div class="story-entries">${entries}</div>${chapter.photos.length ? `<div class="story-photos">${chapter.photoHeading ? `<h4>${esc(chapter.photoHeading)}</h4>` : ''}${photoStrip(chapter.photos)}</div>` : ''}</details></article>`;
+    }
+    return html + '</div>';
+}
+/**
+ * What it does: Build the historical project statistics section.
+ *
+ * Inputs: None.
+ *
+ * Outputs: HTML string containing project statistics.
+ */
+const stats = () => `<div class="stats"><div class="stat"><strong>2022</strong><span>Our initiative began</span></div><div class="stat"><strong>~50</strong><span>UBC student volunteers in the early years</span></div><div class="stat"><strong>6</strong><span>Teachers at the school</span></div><div class="stat"><strong>${studentTransitionCount ?? 'University & college'}</strong><span>Students continuing their education</span></div></div>`;
+/**
+ * What it does: Render a compact strip of featured project photographs.
+ *
+ * Inputs: ids: Ordered list of static media IDs to show.
+ *
+ * Outputs: HTML string containing a responsive image strip.
+ */
+function photoStrip(ids) {
+    let html = '<div class="photo-strip">';
+    for (const id of ids) {
+        const item = staticMedia.find(
+        /**
+         * What it does: Find the built-in photograph matching the requested ID.
+         * Inputs: x: Candidate photo record.
+         * Outputs: Boolean indicating an ID match.
+         */
+        x => x.id === id);
+        if (!item) continue;
+        const label = translate(item.title);
+        html += `<figure class="photo-tile"><button type="button" class="story-photo-button" data-view="${esc(item.id)}" aria-label="${esc(translate('Open') + ' ' + label)}"><img loading="lazy" src="${esc(photoPreview(item))}" alt="${esc(label)}"></button><figcaption>${esc(item.title)}</figcaption></figure>`;
+    }
+    return html + '</div>';
+}
+/**
+ * What it does: Resolve the compressed preview path for a built-in photograph.
+ * Inputs: item: Built-in media record.
+ * Outputs: Relative JPEG preview path.
+ */
+function photoPreview(item) { return item.src.replace('photos/', 'previews/'); }
+/**
+ * What it does: Render a grid of recent project highlights based on the supplied PDF record.
+ *
+ * Inputs: None.
+ *
+ * Outputs: HTML string describing recent support areas and outcomes.
+ */
+function impactHighlights() {
+    const highlights = [
+        ['Learning materials', 'Textbooks, calculators, printed materials and classroom tools strengthened day-to-day learning.'],
+        ['Science and digital learning', 'Laboratory support and digital teaching resources helped students engage with science and mathematics more practically.'],
+        ['Teacher and student support', 'Local teachers, welfare support and exam-period assistance helped maintain continuity in the school community.'],
+        ['Mentorship and pathways', 'Mentorship activities connected students with broader academic possibilities, including university and local college pathways.']
+    ];
+    return `<div class="cards impact-grid">${highlights.map(
+    /**
+     * What it does: Render one impact highlight card.
+     *
+     * Inputs: x: Highlight title and description; i: Highlight index.
+     *
+     * Outputs: HTML string for one highlight card.
+     */
+    (x, i) => `<article class="card"><div class="number">0${i + 1}</div><h3>${x[0]}</h3><p>${x[1]}</p></article>`).join('')}</div>`;
+}
+/**
+ * What it does: Build the home page.
+
+ *
+ * Inputs: None; uses project content.
+ *
+ * Outputs: Home page HTML string.
+ */
+function home() { return `<section class="hero"><div class="wrap hero-grid"><div class="hero-title"><div class="eyebrow">Independent initiative · Since 2022</div><h1>Education opens<br>possibilities.</h1></div><div class="hero-context"><p>We are a volunteer initiative working alongside Vision of Albarta School in Kenya to help create more sustainable access to education.</p><div class="actions"><a class="button" href="#story">Discover our story <span aria-hidden="true">↗</span></a><a class="button secondary" href="#work">Explore our work</a></div></div></div></section><div class="wrap">${stats()}</div><section class="section"><div class="wrap split"><div><div class="eyebrow">Our beginning</div><h2>From sharing what we knew to listening to what was needed.</h2><a href="#story" class="button secondary">Read the full story</a></div><div><p>What began as a conversation in 2022 became a volunteer teaching initiative, bringing together students with different skills and backgrounds.</p><p>As we learned more about the school and the challenges of sustaining remote instruction, our approach changed. Rather than trying to be the school's teachers ourselves, we began working with local partners to help the school find the teachers and resources it needed.</p><p>IMPACT continues as a commitment to sustained, locally grounded collaboration.</p></div></div></section><section class="section alt"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Life at our partner school</div><h2>Our work in photographs.</h2><p>From classroom learning to school meals, these moments show what our partnership is about.</p></div><a href="#story" class="button secondary">Follow our journey</a></div>${photoStrip(['static-06','static-07','static-12','static-16'])}</div></section><section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">What we do</div><h2>Small efforts. Lasting commitment.</h2></div><a href="#work" class="button secondary">Explore our work</a></div>${impactHighlights()}</div></section><section class="section dark"><div class="wrap split"><div><div class="eyebrow">A principle we carry forward</div><div class="quote">Opportunity should not depend entirely on where someone happens to be born.</div></div><div><p>Together with local educators, we continue to create opportunities for students to learn and pursue their goals.</p><a class="button" style="background:var(--lime);color:var(--green);border-color:var(--lime)" href="#story">Read our story</a></div></div></section>`; }
+/**
+ * What it does: Build the project story page.
+
+ *
+ * Inputs: None; uses project milestones.
+ *
+ * Outputs: Story page HTML string.
+ */
+function story() { return pageHead('01 / Our story', 'A journey since 2022', 'From our first conversations to the activities that continue today, explore how our partnership has grown.') + `<section class="section"><div class="wrap split"><div><div class="eyebrow">The timeline</div><h2>Learning as we went.</h2><p>Follow our journey, one chapter at a time.</p></div>${timeline()}</div></section>`; }
+/**
+ * What it does: Build the project work and outcomes page.
+ *
+ * Inputs: None; uses project content.
+ *
+ * Outputs: Work page HTML string.
+ */
+function work() {
+    return pageHead('02 / Our work', 'Education, together.', 'Our work has evolved from remote teaching to supporting the school’s own capacity and resources.') + `<section class="section"><div class="wrap"><div class="split"><div><div class="eyebrow">School partnership</div><h2>Vision of Albarta School</h2></div><div><p>The school serves an underserved community in Kenya. Its principal, Ismael, identified the difficulty of finding qualified teachers, especially in mathematics and science, and the lack of support needed to sustain them.</p><p>IMPACT works with the school and local partners rather than operating the school itself.</p></div></div><div style="margin-top:30px">${impactHighlights()}</div></div></section><section class="section alt"><div class="wrap"><h2>Creating opportunities, together.</h2><p>We work with the school to support learning, student well-being and the resources that make education possible.</p>${photoStrip(['static-04','static-07','static-09','static-14'])}<div class="results-grid" style="margin-top:26px"><article class="card"><h3>School resources and equipment</h3><ul class="result-list"><li>Textbooks, calculators, cabinets and printing support strengthened classroom learning and school operations.</li><li>Laboratory chemicals and science resources supported more practical learning in core subjects.</li><li>Wi-Fi, water and other infrastructure improvements contributed to safer and more functional learning conditions.</li></ul></article><article class="card"><h3>Student support and opportunities</h3><ul class="result-list"><li>Sanitary pads and student welfare support helped students attend school with greater dignity and continuity.</li><li>Mentorship activities connected students with university students and broader education pathways.</li><li>Exam-period support, recognition initiatives and digital learning resources helped sustain motivation and academic progress.</li></ul></article></div></div></section><section class="section"><div class="wrap"><div class="eyebrow">Our impact</div><h2>Our impact in numbers</h2>${stats()}<p>Students from the community have gone on to universities and local colleges.</p></div></section>`;
+}
+/**
+ * What it does: Build the team introduction page.
+
+ *
+ * Inputs: None; uses project team content.
+ *
+ * Outputs: Team page HTML string.
+ */
+function team() {
+    return pageHead('03 / Our team', 'The people behind the work.', 'A collaboration between students, volunteers and local partners, built on different experiences and shared commitment.') + `<section class="section"><div class="wrap"><div class="cards team-grid">${[['Jerry', 'Initiative lead', 'Helped start IMPACT and coordinate its development from remote teaching toward local support.'], ['Ryan', 'Core collaborator', 'Connected the team with the school and contributed local relationships through his family in Kenya.'], ['Charity', 'Core collaborator', 'Worked with the team to develop the initiative and rethink its long-term approach.'], ['Ismael', 'School principal', 'Shared the school’s needs and helped inform the direction of the partnership.'], ['Early volunteers', 'Teaching and coordination', 'Around 50 UBC students from different backgrounds contributed lessons, materials and coordination.'], ['Local teachers', 'School teaching staff', 'Six teachers work at the school.']].map(
+    /**
+     * What it does: Render one team member card.
+     *
+     * Inputs: x: Array containing name, role and description.
+     *
+     * Outputs: Team card HTML string.
+     */
+    x => `<article class="card"><h3>${x[0]}</h3><div class="eyebrow">${x[1]}</div><p>${x[2]}</p></article>`).join('')}</div></div></section>`;
+}
+
+/**
+ * What it does: Render approved videos or a concise introduction to Voices.
+ * Inputs: None; reads voiceVideos from the public content configuration.
+ * Outputs: Voices page HTML, including native video players when videos exist.
+ */
+function voices() {
+    let cards = '';
+    for (const video of voiceVideos) {
+        cards += `<article class="card voice-card"><video controls controlslist="nodownload" playsinline preload="none" src="${esc(video.src)}" ${video.poster ? `poster="${esc(video.poster)}"` : ''}>${video.captions ? `<track kind="captions" src="${esc(video.captions)}" srclang="${esc(video.captionLanguage || 'en')}" label="${esc(video.captionLabel || 'English')}">` : ''}</video><h3 data-original>${esc(video.title)}</h3><p data-original>${esc(video.description || '')}</p></article>`;
+    }
+    return pageHead('Voices of IMPACT','Every voice matters.','Hear from the students, teachers and volunteers who shape our journey.') + `<section class="section"><div class="wrap">${cards ? `<div class="cards voices-grid">${cards}</div>` : '<div class="card voices-intro"><h2>Stories from our community</h2><p>Videos and personal reflections will be shared here soon.</p></div>'}</div></section>`;
+}
+/**
+ * What it does: Display the initiative’s public email address.
+ * Inputs: None; reads contactEmail.
+ * Outputs: Minimal contact page HTML.
+ */
+function contact() {
+    return `<section class="section contact-section"><div class="wrap"><article class="card contact-card contact-simple"><div class="eyebrow">General enquiries</div><h1>IMPACT email</h1><p><a class="contact-email" data-original href="mailto:${esc(contactEmail)}">${esc(contactEmail)}</a></p></article></div></section>`;
+}
+const routes = { home, story, work, team, voices, contact };
