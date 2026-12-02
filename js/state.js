@@ -4,8 +4,15 @@ const main = document.querySelector('#main');
 const nav = document.querySelector('#navlinks');
 const menu = document.querySelector('#menu');
 const viewer = document.querySelector('#viewer');
-// Set the confirmed higher-education count here when available.
-const studentTransitionCount = null;
+// School-reported destination counts, 2023–2025; 2026 has no destination breakdown.
+const educationOutcomes = [
+    { year: 2023, university: 2, college: 10, polytechnic: 5 },
+    { year: 2024, university: 2, college: 13, polytechnic: 8 },
+    { year: 2025, university: 3, college: 17, polytechnic: 5 }
+];
+// School-reported counts reaching grade D+ or above. No graduating-cohort denominators supplied.
+const academicOutcomes = [3, 4, 3, 4, 3, 4, 6, 12];
+const studentTransitionCount = 65;
 // Add approved video records here when ready: title, description, src, poster (optional), captions (optional).
 const voiceVideos = [];
 const staticMedia = [
@@ -136,6 +143,21 @@ const storyChapters = [
         "Two laboratory sessions per term support hands-on learning. Initially held off-site, sessions later moved to the school as facilities improved."
       ],
       [
+        "July",
+        "Community support",
+        "We stood alongside the school community during a difficult time."
+      ],
+      [
+        "November",
+        "Mathematics and science tools",
+        "Mathematical tables and calculators were provided to support learning and examinations."
+      ],
+      [
+        "November",
+        "Connecting the school",
+        "Wi-Fi was installed to support teaching and everyday school operations."
+      ],
+      [
         "2023",
         "Student achievement awards",
         "Top-performing students received recognition to encourage dedication and academic achievement."
@@ -158,14 +180,44 @@ const storyChapters = [
         "A reliable water supply was installed to improve hygiene and sanitation at the school."
       ],
       [
+        "January",
+        "Tree planting",
+        "Tree planting helped improve the school environment and encouraged environmental awareness."
+      ],
+      [
+        "January",
+        "Community welfare",
+        "We helped members of the school community through a period of hardship."
+      ],
+      [
+        "May",
+        "Replacing books after floods",
+        "Students who lost learning materials during floods received replacement books."
+      ],
+      [
+        "May",
+        "Chicken-rearing project",
+        "A poultry project offered opportunities to develop practical and entrepreneurial skills."
+      ],
+      [
         "Since June",
         "Science teacher support",
         "Four science teachers have received continuous support since June 2024, helping sustain instruction in key subjects."
       ],
       [
+        "June",
+        "Safer science facilities",
+        "A dedicated cabinet was provided for safer storage of laboratory chemicals."
+      ],
+      [
         "KCSE examination period",
         "Meals for examination candidates",
         "Lunch was provided to 2024 KCSE candidates during examinations to support their well-being and concentration."
+      ],
+      [
+        "December",
+        "School fence renovation",
+        "Fence repairs helped create a safer environment for students and staff."
       ]
     ],
     "photos": [
@@ -194,6 +246,11 @@ const storyChapters = [
         "Science teaching continued without interruption despite challenges."
       ],
       [
+        "October",
+        "Printing equipment and supplies",
+        "A printer and printing paper made it easier to prepare examinations, assignments and other school materials on site."
+      ],
+      [
         "2025",
         "Student achievement awards",
         "Recognition of outstanding students continued."
@@ -201,13 +258,16 @@ const storyChapters = [
     ],
     "photos": [
       "static-09",
-      "static-11"
+      "static-11",
+      "static-02",
+      "static-03",
+      "static-05"
     ],
-    "photoHeading": "Supporting menstrual health"
+    "photoHeading": "Student well-being and school resources"
   },
   {
     "year": "2026",
-    "title": "Continuing our commitment",
+    "title": "Towards a sustainable future",
     "items": [
       [
         "January",
@@ -218,6 +278,11 @@ const storyChapters = [
         "February–March",
         "Menstrual health support",
         "The sanitary supplies program continued in February and March 2026."
+      ],
+      [
+        "September",
+        "Growing food for the school",
+        "Vision of Albarta School began planting maize and beans to support its student meal programme. The project aims to improve food security and provide opportunities for practical agricultural learning."
       ]
     ],
     "photos": [
@@ -228,33 +293,20 @@ const storyChapters = [
   },
   {
     "year": "Others",
-    "title": "Beyond the classroom",
+    "title": "Everyday support",
     "items": [
       [
         "",
-        "Everyday learning essentials",
-        "Calculators, mathematical tables, books, printing supplies, storage cabinets and laboratory chemicals help keep lessons and school activities running."
+        "School and laboratory supplies",
+        "Storage cabinets and laboratory chemicals help keep school records organized and practical science lessons running."
       ],
       [
         "",
-        "A safer, better-equipped school",
-        "Wi-Fi helps connect classrooms to learning resources. Equipment protection and fence repairs help keep the school safe."
-      ],
-      [
-        "",
-        "Standing together in difficult times",
-        "After floods destroyed learning materials, we helped replace students’ books. We also helped the school community during emergencies."
-      ],
-      [
-        "",
-        "Growing practical skills",
-        "Tree planting and a chicken-rearing project give students opportunities to learn about the environment and develop practical skills."
+        "Protecting school resources",
+        "Equipment protection helps the school maintain reliable access to its resources."
       ]
     ],
     "photos": [
-      "static-02",
-      "static-03",
-      "static-05",
       "static-08",
       "static-13"
     ],
