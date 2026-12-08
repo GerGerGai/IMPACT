@@ -14,7 +14,67 @@ const educationOutcomes = [
 const academicOutcomes = [3, 4, 3, 4, 3, 4, 6, 12];
 const studentTransitionCount = 65;
 // Add approved video records here when ready: title, description, src, poster (optional), captions (optional).
-const voiceVideos = [];
+const voiceVideos = [
+    {
+        "title": "A student’s vote of thanks",
+        "date": "22 September 2023",
+        "description": "A student shares a message of thanks after a learning session.",
+        "src": "assets/videos/student-thanks-2023.mp4",
+        "poster": "assets/videos/student-thanks-2023.jpg"
+    },
+    {
+        "title": "Thanks after a chemistry session",
+        "date": "September 2023",
+        "description": "A moment of appreciation from students following a chemistry session.",
+        "src": "assets/videos/chemistry-thanks-2023.mp4",
+        "poster": "assets/videos/chemistry-thanks-2023.jpg"
+    }
+];
+// Current school leadership and teachers from the supplied staff profiles.
+const schoolPeople = [
+    {
+        "name": "Ismael Omondi",
+        "role": "School principal",
+        "photo": "assets/people/ismael.jpg",
+        "bio": "Leads Vision of Albarta School in Korogocho, working to provide a safe, supportive education for children from low-income communities. He helps guide our partnership and the school’s development."
+    },
+    {
+        "name": "Synthia",
+        "role": "Head of Academics",
+        "photo": "assets/people/synthia.jpg",
+        "bio": "A KCA University graduate, she oversees academic programmes, supports teachers and helps maintain the quality of teaching in line with national education standards."
+    },
+    {
+        "name": "Diana Malo",
+        "role": "Head of Junior School",
+        "photo": "",
+        "bio": "A KCA University graduate, she coordinates learning in Grades 7–9, supports teachers and monitors student progress through the Competency-Based Education system."
+    },
+    {
+        "name": "Stephen Liech",
+        "role": "Head of Sports & Form Three Class Teacher",
+        "photo": "assets/people/stephen.jpg",
+        "bio": "A Maseno University graduate, he develops students’ sporting talents, promotes teamwork and fitness, and provides academic guidance to Form Three students."
+    },
+    {
+        "name": "Kelvin Otieno Omollo",
+        "role": "Head of Discipline",
+        "photo": "assets/people/kelvin.jpg",
+        "bio": "A graduate of Taita Taveta University and an alumnus of Vision of Albarta School, he returned to help foster a respectful learning environment and encourage responsibility among students."
+    },
+    {
+        "name": "Sheryl Injesia",
+        "role": "Head of Kiswahili Department",
+        "photo": "assets/people/sheryl.jpg",
+        "bio": "She leads Kiswahili teaching, helping students strengthen their reading, writing and communication skills while appreciating Kenya’s linguistic and cultural heritage."
+    },
+    {
+        "name": "Sharon",
+        "role": "Head of Guidance and Counselling",
+        "photo": "assets/people/sharon.jpg",
+        "bio": "She supports students through personal, social and academic challenges, promoting emotional well-being, confidence and a caring school environment."
+    }
+];
 const staticMedia = [
   {
     "id": "static-01",

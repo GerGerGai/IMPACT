@@ -162,15 +162,21 @@ function work() {
  * Outputs: Team page HTML string.
  */
 function team() {
-    return pageHead('03 / Our team', 'The people behind the work.', 'A collaboration between students, volunteers and local partners, built on different experiences and shared commitment.') + `<section class="section"><div class="wrap"><div class="cards team-grid">${[['Jerry', 'Initiative lead', 'Helped start IMPACT and coordinate its development from remote teaching toward local support.'], ['Ryan', 'Core collaborator', 'Connected the team with the school and contributed local relationships through his family in Kenya.'], ['Charity', 'Core collaborator', 'Worked with the team to develop the initiative and rethink its long-term approach.'], ['Ismael', 'School principal', 'Shared the school’s needs and helped inform the direction of the partnership.'], ['Early volunteers', 'Teaching and coordination', 'Around 50 UBC students from different backgrounds contributed lessons, materials and coordination.'], ['Local teachers', 'School teaching staff', 'Six teachers work at the school.']].map(
-    /**
-     * What it does: Render one team member card.
-     *
-     * Inputs: x: Array containing name, role and description.
-     *
-     * Outputs: Team card HTML string.
-     */
-    x => `<article class="card"><h3>${x[0]}</h3><div class="eyebrow">${x[1]}</div><p>${x[2]}</p></article>`).join('')}</div></div></section>`;
+    const volunteers = [['Jerry', 'Initiative lead', 'Helped start IMPACT and coordinate its development from remote teaching toward local support.'], ['Ryan', 'Core collaborator', 'Connected the team with the school and contributed local relationships through his family in Kenya.'], ['Charity', 'Core collaborator', 'Worked with the team to develop the initiative and rethink its long-term approach.'], ['Early volunteers', 'Teaching and coordination', 'Around 50 UBC students from different backgrounds contributed lessons, materials and coordination.']];
+    let volunteerCards = '';
+    for (const [name, role, bio] of volunteers) volunteerCards += `<article class="card"><h3>${esc(name)}</h3><div class="eyebrow">${esc(role)}</div><p>${esc(bio)}</p></article>`;
+    let teacherCards = '';
+    for (const person of schoolPeople) teacherCards += schoolPersonCard(person);
+    return pageHead('03 / Our team', 'The people behind the work.', 'A collaboration between students, volunteers and local partners, built on different experiences and shared commitment.') + `<section class="section"><div class="wrap"><div class="section-head"><h2>Our volunteers</h2></div><div class="cards team-grid">${volunteerCards}</div></div></section><section class="section alt school-team"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Vision of Albarta School</div><h2>School leadership &amp; teachers</h2><p>Meet the educators shaping everyday learning in Korogocho, Kenya.</p></div></div><div class="school-people">${teacherCards}</div></div></section>`;
+}
+/**
+ * What it does: Render a school staff profile with its supplied portrait, if available.
+ * Inputs: person: Staff name, role, biography and optional portrait path.
+ * Outputs: HTML for one staff profile.
+ */
+function schoolPersonCard(person) {
+    const portrait = person.photo ? `<div class="staff-portrait"><img loading="lazy" src="${esc(person.photo)}" alt="${esc(person.name)}" width="220" height="260"></div>` : '';
+    return `<article class="card staff-card${person.photo ? '' : ' text-only'}">${portrait}<div class="staff-copy"><h3 data-original>${esc(person.name)}</h3><div class="eyebrow">${esc(person.role)}</div><p>${esc(person.bio)}</p></div></article>`;
 }
 
 /**
@@ -181,7 +187,7 @@ function team() {
 function voices() {
     let cards = '';
     for (const video of voiceVideos) {
-        cards += `<article class="card voice-card"><video controls controlslist="nodownload" playsinline preload="none" src="${esc(video.src)}" ${video.poster ? `poster="${esc(video.poster)}"` : ''}>${video.captions ? `<track kind="captions" src="${esc(video.captions)}" srclang="${esc(video.captionLanguage || 'en')}" label="${esc(video.captionLabel || 'English')}">` : ''}</video><h3 data-original>${esc(video.title)}</h3><p data-original>${esc(video.description || '')}</p></article>`;
+        cards += `<article class="card voice-card"><video controls controlslist="nodownload" playsinline preload="none" src="${esc(video.src)}" ${video.poster ? `poster="${esc(video.poster)}"` : ''}>${video.captions ? `<track kind="captions" src="${esc(video.captions)}" srclang="${esc(video.captionLanguage || 'en')}" label="${esc(video.captionLabel || 'English')}">` : ''}</video><div class="voice-copy"><div class="eyebrow">${esc(video.date || '')}</div><h3>${esc(video.title)}</h3><p>${esc(video.description || '')}</p></div></article>`;
     }
     return pageHead('Voices of IMPACT','Every voice matters.','Hear from the students, teachers and volunteers who shape our journey.') + `<section class="section"><div class="wrap">${cards ? `<div class="cards voices-grid">${cards}</div>` : '<div class="card voices-intro"><h2>Stories from our community</h2><p>Videos and personal reflections will be shared here soon.</p></div>'}</div></section>`;
 }
